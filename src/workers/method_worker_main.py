@@ -11,10 +11,6 @@ from src.domain.entities.counter import Counter
 from src.domain.enums.register_method import RegisterMethod
 from src.infrastructure.configuration_service import ConfigurationService
 from src.workers.facebook_katana_worker.fb_chrome_forgot_password_process import FbChromeForgotPasswordProcess
-from src.workers.facebook_katana_worker.fb_katana_login_request_process import FbKatanaLoginProcess
-from src.workers.facebook_katana_worker.fb_katana_set_contact_and_get_otp_process import \
-    FbKatanaSetContactAndGetOtpProcess
-from src.workers.facebook_katana_worker.fb_katana_verified_request_process import FbKatanaVerifiedRequestProcess
 
 
 class MethodWorkerMain:
@@ -31,7 +27,7 @@ class MethodWorkerMain:
             q_process_response_signal: callable,
             selected_items: Optional[List],
             configuration_service: ConfigurationService,
-            action: str = RegisterMethod.LOGIN_FB_KATANA.value,
+            action: str = RegisterMethod.FORGOT_PASSWORD_KATANA.value,
             process_stopped_signal: callable = None
     ):
         self.dependencies = dependencies
@@ -57,26 +53,15 @@ class MethodWorkerMain:
 
         try:
             worker_class_map = {
-                
-                RegisterMethod.LOGIN_FB_KATANA.value: FbKatanaLoginProcess,
-                RegisterMethod.VERIFY_FB_KATANA.value: FbKatanaVerifiedRequestProcess,
-                RegisterMethod.ADD_CONTACT_KATANA.value: FbKatanaSetContactAndGetOtpProcess,
                 RegisterMethod.FORGOT_PASSWORD_KATANA.value: FbChromeForgotPasswordProcess,
-                
-                
             }
 
-            process_class = worker_class_map.get(self.action, FbKatanaLoginProcess)
+            process_class = worker_class_map.get(self.action, FbChromeForgotPasswordProcess)
 
             # Lấy selected items nếu có
             shared_accounts_queue = Queue()
 
-            if self.action in [
-                RegisterMethod.LOGIN_FB_KATANA.value,
-                RegisterMethod.VERIFY_FB_KATANA.value,
-                RegisterMethod.ADD_CONTACT_KATANA.value,
-                RegisterMethod.FORGOT_PASSWORD_KATANA.value,
-            ]:
+            if self.action == RegisterMethod.FORGOT_PASSWORD_KATANA.value:
                 if len(self.selected_items) < 1:
                     return
 

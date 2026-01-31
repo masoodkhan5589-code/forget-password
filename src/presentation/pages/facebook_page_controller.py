@@ -94,15 +94,6 @@ class FacebookPageController(QObject):
 
         # === Submenu "Start" ===
         start_menu = QMenu()
-        login_api_android_action = QAction("Login API Android", self.context_menu)
-        start_menu.addAction(login_api_android_action)
-
-        verify_account_api_android_action = QAction("Verify account", self.context_menu)
-        start_menu.addAction(verify_account_api_android_action)
-
-        verify_without_submit_code_api_android_action = QAction("Verify account (no code submission)",
-                                                                self.context_menu)
-        start_menu.addAction(verify_without_submit_code_api_android_action)
 
         forgot_password_action = QAction("Forgot password", self.context_menu)
         start_menu.addAction(forgot_password_action)
@@ -203,14 +194,6 @@ class FacebookPageController(QObject):
 
         elif action == check_info_token:
             self._check_info_token()
-
-        elif action == login_api_android_action:
-            self._login_api_android_action()
-
-        elif action == verify_account_api_android_action:
-            self._verify_account_api_android_action()
-
-        elif action == verify_without_submit_code_api_android_action:
             self._verify_without_submit_code_api_android_action()
 
         elif action in [import_account_action, import_contact_action]:
@@ -286,35 +269,6 @@ class FacebookPageController(QObject):
         selected_items = self._get_select_items()
         self.gui_controller.handle_check_info_token(self.add_or_update_row, selected_items)
 
-    def _login_api_android_action(self):
-        selected_items = self._get_select_items()
-        self.gui_controller.handle_login(
-            add_or_update_row=self.add_or_update_row,
-            get_is_running=self.get_is_running,
-            set_is_running=self.set_is_running,
-            update_count_bar=self._update_count_bar,
-            selected_items=selected_items,
-        )
-
-    def _verify_account_api_android_action(self):
-        selected_items = self._get_select_items()
-        self.gui_controller.handle_verify_account_api_android(
-            add_or_update_row=self.add_or_update_row,
-            get_is_running=self.get_is_running,
-            set_is_running=self.set_is_running,
-            update_count_bar=self._update_count_bar,
-            selected_items=selected_items,
-        )
-
-    def _verify_without_submit_code_api_android_action(self):
-        selected_items = self._get_select_items()
-        self.gui_controller.handle_verify_without_submit_code_api_android_action(
-            add_or_update_row=self.add_or_update_row,
-            get_is_running=self.get_is_running,
-            set_is_running=self.set_is_running,
-            update_count_bar=self._update_count_bar,
-            selected_items=selected_items,
-        )
 
     def _handle_delete_finished(self, delete_count: int):
         """

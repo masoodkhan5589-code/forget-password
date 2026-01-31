@@ -26,7 +26,7 @@ class QProcessWorker(QThread):
         update_count_bar: callable,
         configuration_service: ConfigurationService,
         selected_items: Optional[List],
-        action: str = RegisterMethod.LOGIN_FB_KATANA.value,
+        action: str = RegisterMethod.FORGOT_PASSWORD_KATANA.value,
     ):
         super().__init__()
         self.get_is_running = get_is_running
